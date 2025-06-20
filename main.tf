@@ -9,6 +9,10 @@ resource "google_iam_workload_identity_pool" "terrateam_pool" {
   project                   = var.project_id
   workload_identity_pool_id = var.workload_identity_pool_id
   display_name              = var.workload_identity_pool_id
+
+  depends_on = [
+    google_project_iam_member.terrateam_editor
+  ]
 }
 
 resource "google_iam_workload_identity_pool_provider" "terrateam_provider" {
